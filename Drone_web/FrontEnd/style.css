@@ -1,0 +1,516 @@
+:root{
+  --bg-color: #0A1A2F;         
+  --text-color: #F5F4ED;      
+  --primary-color: #F4C430;   
+  --secondary-color: #174A2C; 
+  --card-bg: #10233F;         
+  --border-color: #1E5631;
+  --shadow-color: rgba(0,0,0,0.25);
+
+  --hero-gradient: linear-gradient(
+    135deg,
+    rgba(10,26,47,0.95) 0%,
+    rgba(16,35,63,0.88) 40%,
+    rgba(8,18,36,0.78) 100%
+  );
+
+  /* Primary CTA buttons (vibrant yellow -> warm orange) */
+  --button-gradient: linear-gradient(
+    90deg,
+    #F4C430 0%,
+    #FFB200 50%,
+    #FF9A00 100%
+  );
+
+  /* Secondary / success style (deep green -> teal) */
+  --success-gradient: linear-gradient(
+    90deg,
+    #174A2C 0%,
+    #1E7A4A 60%
+  );
+
+  /* Accent stripe for borders, underlines (green -> navy) */
+  --accent-gradient: linear-gradient(
+    to right,
+    #1E5631 0%,
+    #0A1A2F 100%
+  );
+
+  /* Subtle card surfaces (soft blue/navy mix) */
+  --card-gradient: linear-gradient(
+    160deg,
+    rgba(16,35,63,1) 0%,
+    rgba(19,45,79,1) 100%
+  );
+
+  /* Soft glass / overlay gradient for dialogs or nav */
+  --glass-gradient: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.01) 100%
+  );
+
+  /* Hover / active variations */
+  --button-hover-gradient: linear-gradient(90deg,#FFD85A,#FFB200);
+  --button-active-gradient: linear-gradient(90deg,#FFB200,#FF9100);
+
+  /* Text/shadow helpers */
+  --text-strong: #FFFFFF;
+  --muted-text: #B9C2C9;
+  --focus-ring: 0 0 0 4px rgba(244,196,48,0.15);
+
+  /* Spacing & typography helpers */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --elevation-1: 0 4px 20px var(--shadow-color);
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===== GLOBAL RESETS & DEFAULTS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== HEADER & NAVIGATION ===== */
+.site-header {
+    background: var(--bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 5%;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.drone-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+}
+
+.title-wrap {
+    line-height: 1.2;
+}
+
+.team-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.tagline {
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.main-nav {
+    display: block;
+}
+
+.nav-list {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.nav-toggle {
+    display: none;
+}
+
+.mobile-nav {
+    display: none;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    background-image: url('3d-drone-flying-ocean-with-sunset-sky.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 100vh; /* Slightly larger hero section */
+    width: 100%;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 2rem;
+    position: relative;
+
+    color: var(--text-color, #fff); /* Fallback to white if variable undefined */
+}
+
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 25, 47, 0.5);
+}
+
+.hero h1,
+.hero p {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    animation: fadeDown 1s ease-out;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    animation: fadeUp 1s ease-out 0.2s backwards;
+}
+
+/* ===== GENERAL SECTION STYLING ===== */
+
+section {
+    max-width: 1200px;
+    margin: 70px auto;       
+    padding: 40px 25px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+/* ABOUT SECTION ONLY */
+#about {
+    margin-top: 10px !important; /* reduces the big space under hero */
+}
+
+section.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+}
+
+/* ===== GRID LAYOUT ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ===== CARD STYLING ===== */
+.team-member,
+.project-card,
+.achievement-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px var(--shadow-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member:hover,
+.project-card:hover,
+.achievement-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.team-member img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-color);
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.project-card img,
+.achievement-card img {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* ===== BLOG POSTS ===== */
+.blog-post {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 15px var(--shadow-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-post:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+/* ===== FORM ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+}
+
+input,
+textarea {
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: cornsilk;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--secondary-color);
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+button[type="submit"] {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+/* ===== GALLERY ===== */
+.gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px var(--shadow-color);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--card-bg);
+    color: var(--text-color);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 70px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: block;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 1001;
+    }
+
+    .nav-toggle .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: var(--text-color);
+        margin: 5px 0;
+        border-radius: 2px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .nav-toggle.open .bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle.open .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.open .bar:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    .mobile-nav {
+        display: block;
+        position: fixed;
+        top: 85px;
+        /* Adjust based on header height */
+        left: 0;
+        right: 0;
+        background: var(--bg-color);
+        box-shadow: 0 5px 10px var(--shadow-color);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+        visibility: hidden;
+    }
+
+    .mobile-nav.open {
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+    .mobile-nav ul {
+        list-style: none;
+        padding: 1rem;
+    }
+
+    .mobile-nav a {
+        display: block;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        color: var(--text-color);
+        border-radius: 6px;
+    }
+
+    .mobile-nav a:hover {
+        background-color: var(--primary-color);
+        color: var(--bg-color);
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    section {
+        padding: 40px 5%;
+        margin: 50px auto;
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+section {
+    scroll-margin-top: 100px;
+    /* adjust based on your header height */
+    padding: 60px 20px;
+}

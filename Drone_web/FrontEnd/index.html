@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Team Pushpak</title>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <a href="#home" class="logo-title">
+      <img src="quadcopter-flying-park.jpg" alt="Team Pushpak Drone Logo" class="drone-logo">
+      <div class="title-wrap">
+        <span class="team-name">Team Pushpak</span><br>
+        <span class="tagline">Innovating the Skies</span>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#extras">Extras</a></li>
+      </ul>
+    </nav>
+    <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+  
+  <nav id="mobile-nav" class="mobile-nav" aria-hidden="true">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#extras">Extras</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>Welcome to Team Pushpak</h1>
+    <!-- <img src="" alt=""> -->
+    <!-- <img src="3d-drone-flying-ocean-with-sunset-sky.jpg" alt="Iamge of drone"> -->
+    <p>Pushing the boundaries of aerial robotics and innovation.</p>
+  </div>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p><strong>Team Overview:</strong>  Team Pushpak is a passionate group dedicated to drone racing, research, and aerial photography. Based at Tech University, we compete globally and innovate in drone technology.</p>
+    <p><strong>Mission & Vision:</strong> To push the boundaries of aerial robotics, fostering innovation and safety in drone applications.</p><br>
+    <div class="grid">
+      <div class="team-member">
+        <img src="https://source.unsplash.com/random/150x150/?person,1" loading="lazy" alt="Captain">
+        <h3>ABC</h3>
+      </div>
+      <div class="team-member">
+        <img src="https://source.unsplash.com/random/150x150/?person,2" loading="lazy" alt="Vice Captain">
+        <h3>ABC</h3>
+        <p>Vice Captain - Drone tactics expert</p>
+      </div>
+      <div class="team-member">
+        <img src="https://source.unsplash.com/random/150x150/?person,3" loading="lazy" alt="Design Head">
+        <h3>ABC</h3>
+        <p>Design Head - Aerodynamics specialist</p>
+      </div>
+      <div class="team-member">
+        <img src="https://source.unsplash.com/random/150x150/?person,4" loading="lazy" alt="Finance Head">
+        <h3>ABC</h3>
+        <p>Finance Head - Budget management</p>
+      </div>
+      <div class="team-member">
+        <img src="https://source.unsplash.com/random/150x150/?person,5" loading="lazy" alt="Electronics Head">
+        <h3>ABC</h3>
+        <p>Electronics Head - Circuit design</p>
+      </div>
+      <div class="team-member">
+        <img src="https://source.unsplash.com/random/150x150/?person,6" loading="lazy" alt="Software Head">
+        <h3>Sarah Kim</h3>
+        <p>Software Head - AI navigation</p>
+      </div>
+    </div>
+    <p><strong>Partners/Sponsors:</strong> Tech University, MultiGP, Drone Innovations.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects / Drones</h2>
+    <div id="project-cards" class="grid"></div>
+  </section>
+
+  <section id="achievements">
+    <h2>Achievements</h2>
+    <div class="grid">
+      <div class="achievement-card">
+        <img src="https://source.unsplash.com/random/300x200/?trophy" loading="lazy" alt="Trophy">
+        <h3>MultiGP 2024 - 2nd Place</h3>
+        <p>Competed in the global qualifiers.</p>
+      </div>
+      <div class="achievement-card">
+        <img src="https://source.unsplash.com/random/300x200/?media" loading="lazy" alt="Media">
+        <h3>Drone Tech Magazine Feature</h3>
+        <p>Interview on our racing tech.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2>Blog / Updates</h2>
+    <div id="blog-posts"></div>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery / Media</h2>
+    <div class="grid">
+      <div class="gallery-item">
+        <img src="https://source.unsplash.com/random/300x200/?drone,race" loading="lazy" alt="Drone Race">
+      </div>
+      <div class="gallery-item">
+        <iframe src="https://www.youtube.com/embed/zI2T7N3Rwms" frameborder="0" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="gallery-item">
+        <img src="https://source.unsplash.com/random/300x200/?drone,tech" loading="lazy" alt="Drone Tech">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Page</h2>
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="form-message"></p>
+    <p>Email: teamalpha@drone.com | <a href="https://instagram.com/dronealpha" target="_blank">Instagram</a> | <a href="https://youtube.com/@dronealpha" target="_blank">YouTube</a></p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9537353153167!3d-37.81627997975195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf0727e1c4e1c4e1!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sus!4v1634567891234" frameborder="0" allowfullscreen loading="lazy" style="width: 100%; max-width: 600px; height: 300px; margin-top: 20px; border-radius: 8px;"></iframe>
+  </section>
+
+  <section id="extras">
+    <h2>Optional Extras</h2>
+    <h3>Sponsors Page</h3>
+    <p>Thank you to Tech University and Drone Innovations.</p>
+    <h3>Join Us</h3>
+    <p>Contact us to join our team of innovators!</p>
+    <h3>Tech Stack</h3>
+    <p>Tools: Arduino, ROS, Pixhawk; Software: Python, C++.
+    </p>
+    <h3>Drone Safety / Regulations</h3>
+    <p>We comply with FAA Part 107, maintaining VLOS and Remote ID standards.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Team Pushpak. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  
+</body>
+</html>
